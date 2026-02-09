@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+LOGIN="<USER>@<LOGIN_HOST_FQDN>"
+JOB="<JOB_NAME>"
+LSF_PROFILE="<LSF_PROFILE>"
+
+# Important: -n prevents this SSH query from reading proxy stdin.
+line="$(
+  ssh -n -F /dev/null -T -o BatchMode=yes -o LogLevel=ERROR "$LOGIN" \
+    "bash -lc 'source \"$LSF_PROFILE\" >/dev/null 2>&1 || true; bjobs -J \"$JOB\" -noheader -o \"stat exec_host description\" 2>/dev/null'" \
+  | awk '$1=="RUN"{h=$2; p=$3; sub(/:.*/,"",h); sub(/^[0-9]+\*/,"",h); if(p~/^[0-9]+$/){print h" "p; exit}}'
+)"
+
+host="${line% *}"
+port="${line#* }"
+
+if [[ -z "${host:-}" || ! "${port:-}" =~ ^[0-9]+$ ]]; then
+  echo "No RUN job '$JOB' with valid host/port" >&2
+  exit 1
+fi
+
+exec ssh -F /dev/null -T -o BatchMode=yes -o LogLevel=ERROR -W "${host}:${port}" "$LOGIN"

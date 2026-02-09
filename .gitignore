@@ -1,0 +1,6 @@
+# Local/editor state
+.DS_Store
+.vscode/
+
+# Optional local notes
+*.local.md
