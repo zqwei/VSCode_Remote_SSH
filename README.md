@@ -93,3 +93,20 @@ ssh <USER>@<LOGIN_HOST_FQDN> "bkill -J <JOB_NAME>"
 - `Bad packet length 1231976033`: proxy stream corruption; ensure query command uses `ssh -n` and no extra stdout in proxy script.
 - `No RUN job ...`: job still pending or not started; check `pend_reason`.
 - Frequent disconnects: increase `ServerAliveCountMax` or job wall time.
+
+## License
+
+MIT License. See `LICENSE`.
+
+Copyright (c) 2026 Ziqiang Wei.
+
+## Declaration of Generative AI
+
+This repository was developed with assistance from generative AI tools.
+AI tool specification used during authoring:
+
+- Tool: OpenAI Codex (terminal coding agent)
+- Model family: GPT-5
+- Usage profile: high-reasoning coding and documentation assistance
+
+All technical decisions, validation, and final approval were performed under the supervision of Ziqiang Wei.
